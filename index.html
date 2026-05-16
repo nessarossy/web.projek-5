@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Air Jordan Product Page</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+
+:root{
+    --bg:#eceeef;
+    --dark:#434952;
+    --text:#111;
+    --gold:#ffbe2e;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Montserrat',sans-serif;
+    background:var(--bg);
+    overflow-x:hidden;
+    color:var(--text);
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    background:#4a5058;
+    padding:12px 0;
+}
+
+.navbar-brand img{
+    width:60px;
+}
+
+.nav-link{
+    color:white !important;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:1px;
+    margin:0 8px;
+    text-transform:uppercase;
+    transition:.3s;
+}
+
+.nav-link:hover{
+    color:#dcdcdc !important;
+}
+
+.search-box{
+    position:relative;
+}
+
+.search-box input{
+    background:transparent;
+    border:none;
+    border-bottom:1px solid #ccc;
+    color:white;
+    width:220px;
+    padding:4px 30px 4px 10px;
+    outline:none;
+    font-size:12px;
+}
+
+.search-box input::placeholder{
+    color:#ddd;
+    font-size:11px;
+}
+
+.search-box i{
+    position:absolute;
+    right:8px;
+    top:7px;
+    color:white;
+    font-size:12px;
+}
+
+.cart-btn{
+    color:white;
+    font-size:13px;
+    font-weight:600;
+    margin-left:20px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    padding:70px 0 40px;
+}
+
+.main-shoe{
+    width:100%;
+    max-width:520px;
+}
+
+.thumb{
+    width:90px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.thumb:hover{
+    transform:scale(1.05);
+}
+
+.product-title{
+    font-size:58px;
+    font-weight:800;
+    line-height:1;
+}
+
+.product-sub{
+    font-size:34px;
+    font-weight:400;
+    margin-bottom:10px;
+}
+
+.stars{
+    color:var(--gold);
+    font-size:24px;
+}
+
+.review-count{
+    color:#666;
+    font-size:15px;
+    margin-left:10px;
+}
+
+.price{
+    font-size:62px;
+    font-weight:700;
+    margin:30px 0;
+}
+
+.style-code{
+    font-size:18px;
+    color:#444;
+}
+
+.select-box{
+    border:none;
+    padding:18px 20px;
+    width:160px;
+    font-weight:700;
+    background:white;
+}
+
+.cart-main{
+    background:#4a5058;
+    color:white;
+    border:none;
+    border-radius:50px;
+    padding:18px 40px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.cart-main:hover{
+    background:#343941;
+}
+
+/* ================= REVIEWS ================= */
+
+.review-section{
+    padding:60px 0;
+}
+
+.section-title{
+    font-weight:800;
+    font-size:24px;
+    margin-bottom:40px;
+}
+
+.review-card{
+    background:#f2f2f2;
+    padding:30px;
+    height:100%;
+}
+
+.review-card p{
+    font-size:14px;
+    line-height:1.8;
+    margin:15px 0;
+}
+
+.review-card h6{
+    font-size:13px;
+    margin-top:20px;
+}
+
+.review-btn{
+    border:2px solid #111;
+    border-radius:30px;
+    padding:10px 22px;
+    font-size:12px;
+    font-weight:700;
+    background:transparent;
+}
+
+/* ================= DESCRIPTION ================= */
+
+.description{
+    padding:80px 0;
+}
+
+.desc-title{
+    font-size:64px;
+    font-weight:800;
+    margin-bottom:15px;
+}
+
+.desc-text{
+    font-size:16px;
+    line-height:1.9;
+    max-width:520px;
+}
+
+/* ================= PRODUCTS ================= */
+
+.products{
+    padding:70px 0;
+}
+
+.product-card img{
+    width:100%;
+    transition:.4s;
+}
+
+.product-card:hover img{
+    transform:translateY(-8px);
+}
+
+.product-card h5{
+    font-size:20px;
+    font-weight:700;
+    margin-top:15px;
+}
+
+.product-card span{
+    font-size:34px;
+    font-weight:700;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#4a5058;
+    color:white;
+    padding:20px 0;
+}
+
+.socials i{
+    font-size:30px;
+    margin:0 10px;
+    cursor:pointer;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:991px){
+
+    .product-title{
+        font-size:42px;
+    }
+
+    .price{
+        font-size:48px;
+    }
+
+    .desc-title{
+        font-size:42px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .hero{
+        text-align:center;
+    }
+
+    .desc-text{
+        max-width:100%;
+    }
+
+    .search-box{
+        margin-top:15px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+
+<a class="navbar-brand" href="#">
+<img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg">
+</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav mx-auto">
+<li class="nav-item"><a class="nav-link" href="#">MEN'S</a></li>
+<li class="nav-item"><a class="nav-link" href="#">WOMEN'S</a></li>
+<li class="nav-item"><a class="nav-link" href="#">KID'S</a></li>
+<li class="nav-item"><a class="nav-link" href="#">SPORT'S</a></li>
+<li class="nav-item"><a class="nav-link" href="#">GEAR</a></li>
+<li class="nav-item"><a class="nav-link" href="#">NEW</a></li>
+<li class="nav-item"><a class="nav-link" href="#">SALE</a></li>
+<li class="nav-item"><a class="nav-link" href="#">BRANDS</a></li>
+</ul>
+
+<div class="d-flex align-items-center">
+
+<div class="search-box">
+<input type="text" placeholder="SEARCH ENTIRE STORE HERE...">
+<i class="bi bi-search"></i>
+</div>
+
+<div class="cart-btn">
+<i class="bi bi-cart3"></i> CART 0
+</div>
+
+</div>
+
+</div>
+</div>
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+<div class="container">
+
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6">
+
+<img id="mainImage"
+src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyi8ZNbwGLPpKNEua8zBy9U7XV4l70wLLG2pmwblaSRHUQq62Pf5K_zDHy&s=10"
+class="main-shoe">
+
+<div class="d-flex gap-4 mt-4 justify-content-center justify-content-lg-start">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvif3Ttk3dQbMNuFzlIWXSdCmF55T9_PHvFaua1LxQyQ1IARNJI8ta1qJw&s=10"
+class="thumb"
+onclick="changeImage(this.src)">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQy03pM9rWnAx6nUU11Qzbd9fYGDvlUuOQtcsMCMd_BMoPwoyUvHPwWAcco&s=10"
+class="thumb"
+onclick="changeImage(this.src)">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtMlti2R1ZDNsE4eVqNIR4RDPH7t-RObULt73sAAgsxt7UmCCKEnn5g8A&s=10"
+class="thumb"
+onclick="changeImage(this.src)">
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<h1 class="product-title">
+Air Jordan 1 Zoom Cmft
+</h1>
+
+<div class="product-sub">Shoes</div>
+
+<div class="d-flex align-items-center mb-4">
+
+<div class="stars">
+★★★★★
+</div>
+
+<div class="review-count">
+(115)
+</div>
+
+</div>
+
+<div class="d-flex align-items-center gap-5 flex-wrap">
+
+<div class="price">
+$150
+</div>
+
+<div class="style-code">
+Style #CT0978-100
+</div>
+
+</div>
+
+<div class="d-flex gap-3 mt-4 flex-wrap">
+
+<select class="select-box">
+<option>SIZE</option>
+<option>40</option>
+<option>41</option>
+<option>42</option>
+<option>43</option>
+</select>
+
+<select class="select-box">
+<option>QTY(1)</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+</select>
+
+<button class="cart-main">
+ADD TO CART
+</button>
+
+</div>
+
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+
+<section class="review-section">
+<div class="container">
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+
+<h2 class="section-title mb-0">
+REVIEWS
+</h2>
+
+<button class="review-btn">
+WRITE A REVIEW
+</button>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="review-card">
+
+<div class="stars">★★★★★</div>
+
+<p>
+Goes great pairing with blue jeans and a white shirt.
+I thought they'd run small so I bought next size up,
+but they're a little big so they're true to size.
+</p>
+
+<h6>jhon</h6>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="review-card">
+
+<div class="stars">★★★★★</div>
+
+<p>
+Super classic and stylish, these Air Jordan's are a great addition
+to your Nike collection. Super comfortable and similar fit to other Jordan's.
+</p>
+
+<h6>william</h6>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="review-card">
+
+<div class="stars">★★★★★</div>
+
+<p>
+Looks amazing, comfort amazing,
+love this Jordan.
+</p>
+
+<h6>michel</h6>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- ================= DESCRIPTION ================= -->
+
+<section class="description">
+<div class="container">
+
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6">
+
+<h2 class="desc-title">
+Air Jordan 1 Zoom Cmft
+</h2>
+
+<p class="mb-4">
+Shown: White/Light Silver/Dark Concord/True Red
+</p>
+
+<p class="desc-text">
+Making iconic style even more comfortable.
+The Air Jordan 1 Zoom Cmft makes the 1st Air Jordan with lightweight,
+low-profile cushioning and elements that improve wearability.
+Leathers and textiles in the upper have a broken-in feel.
+A lined, padded collar cups the heel for a secure fit.
+</p>
+
+</div>
+
+<div class="col-lg-6 text-center">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQSvqc_v6ot6hcqDxtzbdk7lGIbBJMSDEisI6jC2dKuZjztm2P4bIwTrw3&s=10"
+class="img-fluid">
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+
+<section class="products">
+<div class="container">
+
+<h2 class="section-title mb-5">
+YOU MIGHT ALSO LIKE
+</h2>
+
+<div class="row g-4">
+
+<div class="col-lg-3 col-md-6">
+
+<div class="product-card text-center">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWndBI69YQswjveqiueqYi8ImLD4hsYo5e8lb80kHAAHPVVoMlxAAV1VYE&s=10">
+
+<div class="stars mt-3">★★★★★</div>
+
+<h5>Air Jordan 1 Mid</h5>
+
+<span>$120</span>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="product-card text-center">
+
+<img src="https://img.ncrsport.com/img/storage/large/555088-706-1.jpg">
+
+<div class="stars mt-3">★★★★★</div>
+
+<h5>Air Jordan 1 Retro High OG</h5>
+
+<span>$179</span>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="product-card text-center">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNt3Olxw8TwZoX6jMBmD21C8nyVy6e34DGzKp-8Qt8acrwtd9kCsTytrM&s=10">
+
+<div class="stars mt-3">★★★★★</div>
+
+<h5>Air Jordan 1 Zoom Cmft</h5>
+
+<span>$150</span>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="product-card text-center">
+
+<img src="https://img.ncrsport.com/img/storage/large/554724-201-1.jpg">
+
+<div class="stars mt-3">★★★★★</div>
+
+<h5>Air Jordan 1 Mid</h5>
+
+<span>$120</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+Design by rzqwahyuu
+</div>
+
+<div class="col-md-4 text-center socials mb-3 mb-md-0">
+<i class="bi bi-facebook"></i>
+<i class="bi bi-twitter"></i>
+<i class="bi bi-pinterest"></i>
+<i class="bi bi-instagram"></i>
+</div>
+
+<div class="col-md-4 text-center text-md-end">
+HELP/CUSTOMER SERVICE
+</div>
+
+</div>
+
+</div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+function changeImage(src){
+    document.getElementById("mainImage").src = src;
+}
+
+</script>
+
+</body>
+</html>
